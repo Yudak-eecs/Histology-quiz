@@ -240,11 +240,17 @@
         .map((s) => {
           const slideCnt = s.slides.filter((sl) => sl.included !== false).length;
           const qCnt = buildQuestionPool({ systemIds: [s.id], questionType: 'all', shuffle: false }).length;
+          const sysStat = (stats.bySystem && stats.bySystem[s.id]) || { answered: 0, correct: 0 };
+          const sysPct = sysStat.answered > 0 ? Math.round((sysStat.correct / sysStat.answered) * 100) : 0;
           return `
             <label class="sys-check-item">
               <input type="checkbox" name="${prefix}-sys" value="${s.id}" checked>
               <span class="sys-check-title">${escapeHtml(s.zhName)}</span>
               <span class="sys-check-sub">${escapeHtml(s.name)}・${slideCnt} 張玻片 / ${qCnt} 題</span>
+              <div class="sys-mastery-row">
+                <div class="sys-mastery-bar"><div class="sys-mastery-fill" style="width:${sysPct}%"></div></div>
+                <span class="sys-mastery-pct">${sysStat.answered > 0 ? `${sysPct}% (${sysStat.correct}/${sysStat.answered})` : '尚未作答'}</span>
+              </div>
             </label>
           `;
         })
@@ -276,6 +282,30 @@
               <span class="metric-lbl">累積答對率 (${stats.totalAnswered} 題)</span>
             </div>
           </div>
+        </section>
+
+        <section class="quick-strip" aria-label="快速開始">
+          <button type="button" class="quick-action-btn" id="btn-quick-prac-10">
+            <span class="quick-icon"><i data-lucide="zap"></i></span>
+            <span class="quick-text">
+              <strong>快速刷 10 題</strong>
+              <span>全系統隨機・即時解析</span>
+            </span>
+          </button>
+          <button type="button" class="quick-action-btn" id="btn-quick-exam-20">
+            <span class="quick-icon quick-icon-amber"><i data-lucide="timer"></i></span>
+            <span class="quick-text">
+              <strong>標準跑台 20 題</strong>
+              <span>全系統綜合・45 秒/題</span>
+            </span>
+          </button>
+          <button type="button" class="quick-action-btn" id="btn-quick-wrongbook" ${wbCount === 0 ? 'disabled' : ''}>
+            <span class="quick-icon quick-icon-red"><i data-lucide="bookmark-x"></i></span>
+            <span class="quick-text">
+              <strong>立即重練錯題本</strong>
+              <span>${wbCount > 0 ? `目前累積 ${wbCount} 題待複習` : '目前沒有錯題'}</span>
+            </span>
+          </button>
         </section>
 
         <div class="mode-grid">
@@ -418,6 +448,21 @@
       customWrap.style.display = secSelect.value === 'custom' ? 'flex' : 'none';
     });
 
+    document.getElementById('btn-quick-prac-10').addEventListener('click', () => {
+      const allIds = systems.map((s) => s.id);
+      startPracticeSession({ systemIds: allIds, questionType: 'all', shuffle: true, onlyWrongbook: false, maxCount: 10 });
+    });
+
+    document.getElementById('btn-quick-exam-20').addEventListener('click', () => {
+      const allIds = systems.map((s) => s.id);
+      startExamSession({ systemIds: allIds, questionType: 'all', maxCount: 20, secondsPerQuestion: 45 });
+    });
+
+    document.getElementById('btn-quick-wrongbook').addEventListener('click', () => {
+      const allIds = systems.map((s) => s.id);
+      startPracticeSession({ systemIds: allIds, questionType: 'all', shuffle: true, onlyWrongbook: true });
+    });
+
     document.getElementById('btn-start-practice').addEventListener('click', () => {
       const sysIds = Array.from(document.querySelectorAll('input[name="prac-sys"]:checked')).map((el) => el.value);
       if (!sysIds.length) return alert('請至少勾選一個系統！');
@@ -442,10 +487,13 @@
 
   // ---- PRACTICE MODE ----
   function startPracticeSession(options) {
-    const pool = buildQuestionPool(options);
+    let pool = buildQuestionPool(options);
     if (!pool.length) {
       alert(options.onlyWrongbook ? '所選範圍內目前沒有錯題！' : '所選範圍內沒有可用題目，請檢查設定。');
       return;
+    }
+    if (options.maxCount && options.maxCount > 0) {
+      pool = pool.slice(0, options.maxCount);
     }
     state.practice = {
       questions: pool,
@@ -478,9 +526,13 @@
     const found = findSlideById(q.slideId);
     if (!found) return;
 
+    const pracPct = Math.round(((p.index + 1) / p.questions.length) * 100);
     container.innerHTML = `
       <div class="quiz-layout">
         <div class="quiz-viewer-col">
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" style="width:${pracPct}%"></div>
+          </div>
           <div class="quiz-slide-meta">
             <span class="meta-pill">${escapeHtml(q.systemName)}</span>
             <span class="meta-pill meta-pill-type">${q.questionType === 'organ' ? '器官辨識題' : `構造辨識題 #${q.maskNumber}`}</span>
@@ -507,9 +559,9 @@
               <div class="form-btn-row">
                 ${
                   !p.answered
-                    ? `<button type="submit" class="btn btn-primary btn-block">送出批改 (Enter)</button>`
+                    ? `<button type="submit" class="btn btn-primary btn-block"><i data-lucide="send"></i><span>送出批改 (Enter)</span></button>`
                     : `<button type="button" class="btn btn-primary btn-block" id="btn-practice-next">
-                         ${p.index + 1 < p.questions.length ? '下一題 (Enter)' : '完成本次練習'}
+                         <i data-lucide="arrow-right"></i><span>${p.index + 1 < p.questions.length ? '下一題 (Enter / Space)' : '完成本次練習'}</span>
                        </button>`
                 }
               </div>
@@ -520,11 +572,16 @@
                 ? renderPracticeFeedbackHtml(q, p.currentResult, p.revealed)
                 : `
                   <div class="practice-sub-actions">
-                    <button type="button" class="btn btn-sm btn-ghost" id="btn-practice-skip">跳過此題</button>
-                    <button type="button" class="btn btn-sm btn-ghost" id="btn-practice-quit">結束返回首頁</button>
+                    <button type="button" class="btn btn-sm btn-ghost" id="btn-practice-skip"><i data-lucide="skip-forward"></i><span>跳過此題</span></button>
+                    <button type="button" class="btn btn-sm btn-ghost" id="btn-practice-quit"><i data-lucide="log-out"></i><span>結束返回首頁</span></button>
                   </div>
                 `
             }
+          </div>
+          <div class="kbd-bar" aria-label="快捷鍵說明">
+            <span class="kbd-item"><kbd>Enter</kbd> 送出 / 下一題</span>
+            <span class="kbd-item"><kbd>R</kbd> 揭露原圖</span>
+            <span class="kbd-item"><kbd>F</kbd> 全螢幕</span>
           </div>
         </aside>
       </div>
@@ -557,7 +614,8 @@
         revealBtn.addEventListener('click', () => {
           p.revealed = !p.revealed;
           p.viewer.setRevealed(p.revealed);
-          revealBtn.textContent = p.revealed ? '恢復遮罩' : '一鍵揭露原圖標註';
+          revealBtn.innerHTML = `<i data-lucide="${p.revealed ? 'eye-off' : 'eye'}"></i><span>${p.revealed ? '恢復遮罩' : '一鍵揭露原圖標註'}</span>`;
+          if (window.refreshLucideIcons) window.refreshLucideIcons();
         });
       }
 
@@ -570,6 +628,7 @@
         overrideWrong.addEventListener('click', () => manuallyJudgePractice(false));
       }
     }
+    if (window.refreshLucideIcons) window.refreshLucideIcons();
   }
 
   function renderPracticeFeedbackHtml(q, res, revealed) {
@@ -607,11 +666,11 @@
         </div>
         <div class="feedback-actions">
           <button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-reveal">
-            ${revealed ? '恢復遮罩' : '一鍵揭露原圖標註'}
+            <i data-lucide="${revealed ? 'eye-off' : 'eye'}"></i><span>${revealed ? '恢復遮罩' : '一鍵揭露原圖標註'}</span>
           </button>
           <div class="manual-judge-group">
-            <button type="button" class="btn btn-sm ${res.isCorrect ? 'btn-success-active' : 'btn-ghost'}" id="btn-override-correct">改判正確</button>
-            <button type="button" class="btn btn-sm ${!res.isCorrect ? 'btn-danger-active' : 'btn-ghost'}" id="btn-override-wrong">改判錯誤</button>
+            <button type="button" class="btn btn-sm ${res.isCorrect ? 'btn-success-active' : 'btn-ghost'}" id="btn-override-correct"><i data-lucide="check"></i><span>改判正確</span></button>
+            <button type="button" class="btn btn-sm ${!res.isCorrect ? 'btn-danger-active' : 'btn-ghost'}" id="btn-override-wrong"><i data-lucide="x"></i><span>改判錯誤</span></button>
           </div>
         </div>
       </div>
@@ -726,9 +785,13 @@
     const isUrgent = ex.remaining <= 10;
     const isWarning = !isUrgent && ex.remaining <= 20;
 
+    const examProgressPct = Math.round(((ex.index + 1) / ex.questions.length) * 100);
     container.innerHTML = `
       <div class="quiz-layout">
         <div class="quiz-viewer-col">
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" style="width:${examProgressPct}%"></div>
+          </div>
           <div class="quiz-slide-meta">
             <span class="meta-pill meta-pill-exam">模擬跑台考</span>
             <span class="meta-pill meta-pill-type">${q.questionType === 'organ' ? '器官辨識題' : `構造辨識題 #${q.maskNumber}`}</span>
@@ -762,13 +825,17 @@
               >
               <div class="form-btn-row">
                 <button type="submit" class="btn btn-amber btn-block">
-                  ${ex.index + 1 < ex.questions.length ? '鎖定並跳下一題 (Enter)' : '交卷並結算成績 (Enter)'}
+                  <i data-lucide="lock"></i><span>${ex.index + 1 < ex.questions.length ? '鎖定並跳下一題 (Enter)' : '交卷並結算成績 (Enter)'}</span>
                 </button>
               </div>
             </form>
             <div class="practice-sub-actions">
-              <button type="button" class="btn btn-sm btn-ghost" id="btn-exam-abort">中途結束交卷</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-exam-abort"><i data-lucide="flag"></i><span>中途結束交卷</span></button>
             </div>
+          </div>
+          <div class="kbd-bar" aria-label="快捷鍵說明">
+            <span class="kbd-item"><kbd>Enter</kbd> 鎖定並下一題</span>
+            <span class="kbd-item"><kbd>F</kbd> 全螢幕顯微鏡</span>
           </div>
         </aside>
       </div>
@@ -795,6 +862,7 @@
     });
 
     startExamQuestionTimer();
+    if (window.refreshLucideIcons) window.refreshLucideIcons();
   }
 
   function startExamQuestionTimer() {
@@ -1136,11 +1204,72 @@
     state.editor.mount();
   }
 
+  function handleGlobalKeydown(e) {
+    if (e.key === 'Escape') {
+      const activeViewer =
+        (state.view === 'practice' && state.practice && state.practice.viewer) ||
+        (state.view === 'exam' && state.exam && state.exam.viewer) ||
+        null;
+      if (activeViewer && activeViewer.isFullscreen) {
+        activeViewer.toggleFullscreen(false);
+        return;
+      }
+    }
+
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      return;
+    }
+
+    if (state.view === 'practice' && state.practice) {
+      const p = state.practice;
+      if ((e.key === 'f' || e.key === 'F') && p.viewer) {
+        e.preventDefault();
+        p.viewer.toggleFullscreen();
+      } else if (p.answered) {
+        if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          const rev = document.getElementById('btn-toggle-reveal');
+          if (rev) rev.click();
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          advancePractice();
+        } else if (e.key === '1') {
+          manuallyJudgePractice(true);
+        } else if (e.key === '2') {
+          manuallyJudgePractice(false);
+        }
+      }
+    } else if (state.view === 'exam' && state.exam && state.exam.viewer) {
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        state.exam.viewer.toggleFullscreen();
+      }
+    }
+  }
+
   // ---- Bootstrap ----
   async function init() {
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => setView(btn.dataset.nav));
     });
+
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('histology_theme_v1', next);
+        } catch (err) {
+          // ignore storage quota errors
+        }
+        if (window.refreshLucideIcons) window.refreshLucideIcons();
+      });
+    }
+
+    document.addEventListener('keydown', handleGlobalKeydown);
 
     try {
       await loadQuizData();

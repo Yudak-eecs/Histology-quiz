@@ -24,6 +24,7 @@
       this.currentSlide = null;
       this.targetMaskId = null;
       this.mode = 'structure'; // 'structure' | 'organ'
+      this.isFullscreen = false;
 
       this._buildDOM();
       this._bindEvents();
@@ -42,6 +43,7 @@
           <span class="viewer-zoom-label" data-role="zoom-label">100%</span>
           <button type="button" class="btn-icon" data-action="zoom-in" title="放大"><i data-lucide="zoom-in"></i></button>
           <button type="button" class="btn-icon btn-text" data-action="reset" title="重設檢視"><i data-lucide="rotate-ccw"></i><span>重設</span></button>
+          <button type="button" class="btn-icon" data-action="fullscreen" title="全螢幕顯微鏡模式 (F)"><i data-lucide="maximize-2"></i></button>
         </div>
         <div class="viewer-hint"><i data-lucide="hand"></i><span>滾輪縮放・拖曳平移</span></div>
       `;
@@ -92,6 +94,7 @@
         if (action === 'zoom-in') this.zoomBy(1.35);
         else if (action === 'zoom-out') this.zoomBy(1 / 1.35);
         else if (action === 'reset') this.resetView();
+        else if (action === 'fullscreen') this.toggleFullscreen();
       });
 
       this.viewport.addEventListener(
@@ -239,6 +242,19 @@
           }
         }
         this.maskLayer.appendChild(el);
+      }
+    }
+
+    toggleFullscreen(force) {
+      this.isFullscreen = typeof force === 'boolean' ? force : !this.isFullscreen;
+      this.container.classList.toggle('is-fullscreen', this.isFullscreen);
+      const btn = this.toolbar.querySelector('[data-action="fullscreen"]');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${this.isFullscreen ? 'minimize-2' : 'maximize-2'}"></i>`;
+        btn.title = this.isFullscreen ? '退出全螢幕 (Esc)' : '全螢幕顯微鏡模式 (F)';
+      }
+      if (typeof window !== 'undefined' && window.refreshLucideIcons) {
+        window.refreshLucideIcons();
       }
     }
   }
