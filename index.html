@@ -10,7 +10,7 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand" role="button" tabindex="0" onclick="document.querySelector('[data-nav=home]').click()">
-        <span class="brand-icon" aria-hidden="true">🔬</span>
+        <span class="brand-icon" aria-hidden="true"><i data-lucide="microscope"></i></span>
         <div class="brand-text">
           <strong>Histology Lab</strong>
           <span>組織學實驗跑台測驗</span>
@@ -18,20 +18,29 @@
       </div>
 
       <nav class="main-nav" aria-label="主導覽列">
-        <button type="button" class="nav-btn is-active" data-nav="home">首頁設定</button>
-        <button type="button" class="nav-btn" data-nav="practice">自由練習</button>
-        <button type="button" class="nav-btn" data-nav="exam">模擬跑台考</button>
+        <button type="button" class="nav-btn is-active" data-nav="home"><i data-lucide="sliders-horizontal"></i><span>首頁設定</span></button>
+        <button type="button" class="nav-btn" data-nav="practice"><i data-lucide="book-open"></i><span>自由練習</span></button>
+        <button type="button" class="nav-btn" data-nav="exam"><i data-lucide="timer"></i><span>模擬跑台考</span></button>
         <button type="button" class="nav-btn" data-nav="wrongbook">
-          錯題本
+          <i data-lucide="bookmark-x"></i>
+          <span>錯題本</span>
           <span class="nav-badge" id="nav-wrongbook-count" style="display:none;"></span>
         </button>
-        <button type="button" class="nav-btn" data-nav="editor">遮罩編輯器</button>
+        <button type="button" class="nav-btn" data-nav="editor"><i data-lucide="layers"></i><span>遮罩編輯器</span></button>
       </nav>
     </div>
   </header>
 
   <main id="app-main" class="app-main"></main>
 
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    window.refreshLucideIcons = function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons({ attrs: { 'stroke-width': 1.85 } });
+      }
+    };
+  </script>
   <script src="data/quiz-data.js"></script>
   <script src="js/grading.js"></script>
   <script src="js/storage.js"></script>
