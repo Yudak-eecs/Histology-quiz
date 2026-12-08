@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>組織學實驗測驗系統 | Histology Lab Quiz</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" role="button" tabindex="0" onclick="document.querySelector('[data-nav=home]').click()">
+        <span class="brand-icon" aria-hidden="true">🔬</span>
+        <div class="brand-text">
+          <strong>Histology Lab</strong>
+          <span>組織學實驗跑台測驗</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主導覽列">
+        <button type="button" class="nav-btn is-active" data-nav="home">首頁設定</button>
+        <button type="button" class="nav-btn" data-nav="practice">自由練習</button>
+        <button type="button" class="nav-btn" data-nav="exam">模擬跑台考</button>
+        <button type="button" class="nav-btn" data-nav="wrongbook">
+          錯題本
+          <span class="nav-badge" id="nav-wrongbook-count" style="display:none;"></span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="editor">遮罩編輯器</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main"></main>
+
+  <script src="data/quiz-data.js"></script>
+  <script src="js/grading.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
