@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>組織學實驗測驗系統 | Histology Lab Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('histology_theme_v1') || 'dark';
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -27,6 +40,10 @@
           <span class="nav-badge" id="nav-wrongbook-count" style="display:none;"></span>
         </button>
         <button type="button" class="nav-btn" data-nav="editor"><i data-lucide="layers"></i><span>遮罩編輯器</span></button>
+        <button type="button" class="theme-toggle-btn" id="btn-theme-toggle" title="切換深色／淺色模式" aria-label="切換深色／淺色模式">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
       </nav>
     </div>
   </header>
