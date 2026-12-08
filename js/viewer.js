@@ -38,12 +38,12 @@
       toolbar.className = 'viewer-toolbar';
       toolbar.innerHTML = `
         <div class="viewer-zoom-group">
-          <button type="button" class="btn-icon" data-action="zoom-out" title="縮小">−</button>
+          <button type="button" class="btn-icon" data-action="zoom-out" title="縮小"><i data-lucide="zoom-out"></i></button>
           <span class="viewer-zoom-label" data-role="zoom-label">100%</span>
-          <button type="button" class="btn-icon" data-action="zoom-in" title="放大">＋</button>
-          <button type="button" class="btn-icon btn-text" data-action="reset" title="重設檢視">重設</button>
+          <button type="button" class="btn-icon" data-action="zoom-in" title="放大"><i data-lucide="zoom-in"></i></button>
+          <button type="button" class="btn-icon btn-text" data-action="reset" title="重設檢視"><i data-lucide="rotate-ccw"></i><span>重設</span></button>
         </div>
-        <div class="viewer-hint">滾輪縮放・拖曳平移</div>
+        <div class="viewer-hint"><i data-lucide="hand"></i><span>滾輪縮放・拖曳平移</span></div>
       `;
       this.toolbar = toolbar;
       this.zoomLabel = toolbar.querySelector('[data-role="zoom-label"]');
@@ -79,6 +79,9 @@
       viewport.appendChild(stage);
       this.container.appendChild(toolbar);
       this.container.appendChild(viewport);
+      if (typeof window !== 'undefined' && window.refreshLucideIcons) {
+        window.refreshLucideIcons();
+      }
     }
 
     _bindEvents() {

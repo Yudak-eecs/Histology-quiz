@@ -202,6 +202,7 @@
     });
     updateNavBadges();
     renderCurrentView();
+    if (window.refreshLucideIcons) window.refreshLucideIcons();
   }
 
   function updateNavBadges() {
@@ -281,7 +282,7 @@
           <!-- Free Practice Card -->
           <section class="setup-card">
             <div class="setup-header">
-              <h2>自由練習模式</h2>
+              <h2><i data-lucide="book-open"></i><span>自由練習模式</span></h2>
               <span class="badge badge-teal">不限時・即時解析與揭露原圖</span>
             </div>
             <div class="setup-body">
@@ -312,14 +313,14 @@
               </label>
             </div>
             <div class="setup-footer">
-              <button type="button" class="btn btn-primary btn-lg" id="btn-start-practice">開始自由練習</button>
+              <button type="button" class="btn btn-primary btn-lg" id="btn-start-practice"><i data-lucide="play"></i><span>開始自由練習</span></button>
             </div>
           </section>
 
           <!-- Mock Practical Exam Card -->
           <section class="setup-card">
             <div class="setup-header">
-              <h2>模擬跑台考模式</h2>
+              <h2><i data-lucide="timer"></i><span>模擬跑台考模式</span></h2>
               <span class="badge badge-amber">每題倒數・考完統一結算檢討</span>
             </div>
             <div class="setup-body">
@@ -365,7 +366,7 @@
               </div>
             </div>
             <div class="setup-footer">
-              <button type="button" class="btn btn-amber btn-lg" id="btn-start-exam">開始模擬跑台考</button>
+              <button type="button" class="btn btn-amber btn-lg" id="btn-start-exam"><i data-lucide="play"></i><span>開始模擬跑台考</span></button>
             </div>
           </section>
         </div>
@@ -723,6 +724,7 @@
 
     const pct = Math.round((ex.remaining / ex.secondsPerQuestion) * 100);
     const isUrgent = ex.remaining <= 10;
+    const isWarning = !isUrgent && ex.remaining <= 20;
 
     container.innerHTML = `
       <div class="quiz-layout">
@@ -736,9 +738,9 @@
         </div>
 
         <aside class="quiz-panel-col">
-          <div class="timer-card ${isUrgent ? 'is-urgent' : ''}" id="exam-timer-card">
+          <div class="timer-card ${isUrgent ? 'is-urgent' : isWarning ? 'is-warning' : ''}" id="exam-timer-card">
             <div class="timer-top">
-              <span>本題剩餘時間</span>
+              <span class="timer-label"><span class="timer-dot"></span><i data-lucide="timer"></i><span>本題剩餘時間</span></span>
               <strong class="timer-digits" id="exam-timer-digits">${ex.remaining}s</strong>
             </div>
             <div class="timer-bar-bg">
@@ -808,7 +810,12 @@
       const card = document.getElementById('exam-timer-card');
       if (digits) digits.textContent = `${Math.max(0, ex.remaining)}s`;
       if (bar) bar.style.width = `${Math.max(0, (ex.remaining / ex.secondsPerQuestion) * 100)}%`;
-      if (card) card.classList.toggle('is-urgent', ex.remaining <= 10);
+      if (card) {
+        const urgent = ex.remaining <= 10;
+        const warning = !urgent && ex.remaining <= 20;
+        card.classList.toggle('is-urgent', urgent);
+        card.classList.toggle('is-warning', warning);
+      }
 
       if (ex.remaining <= 0) {
         const inputEl = document.getElementById('exam-input');
@@ -1139,6 +1146,7 @@
       await loadQuizData();
       updateNavBadges();
       setView('home');
+      if (window.refreshLucideIcons) window.refreshLucideIcons();
     } catch (err) {
       document.getElementById('app-main').innerHTML = `
         <div class="empty-card">

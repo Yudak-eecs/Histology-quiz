@@ -139,18 +139,18 @@
                 </select>
               </label>
               <div class="editor-nav-btns">
-                <button type="button" class="btn btn-sm btn-ghost" data-action="prev-slide">上一頁</button>
-                <button type="button" class="btn btn-sm btn-ghost" data-action="next-slide">下一頁</button>
+                <button type="button" class="btn btn-sm btn-ghost" data-action="prev-slide"><i data-lucide="chevron-left"></i><span>上一頁</span></button>
+                <button type="button" class="btn btn-sm btn-ghost" data-action="next-slide"><span>下一頁</span><i data-lucide="chevron-right"></i></button>
               </div>
             </div>
             <div class="editor-actions">
               <button type="button" class="btn btn-sm btn-ghost" data-action="toggle-opacity">
-                ${this.translucent ? '切換為實心預覽' : '切換為半透明預覽'}
+                <i data-lucide="${this.translucent ? 'eye-off' : 'eye'}"></i><span>${this.translucent ? '切換為實心預覽' : '切換為半透明預覽'}</span>
               </button>
-              <button type="button" class="btn btn-sm btn-ghost" data-action="reset-slide" ${isModified ? '' : 'disabled'}>還原此頁預設</button>
-              <button type="button" class="btn btn-sm btn-secondary" data-action="export-json">匯出 overrides.json</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-action="reset-slide" ${isModified ? '' : 'disabled'}><i data-lucide="rotate-ccw"></i><span>還原此頁預設</span></button>
+              <button type="button" class="btn btn-sm btn-secondary" data-action="export-json"><i data-lucide="download"></i><span>匯出 overrides.json</span></button>
               <label class="btn btn-sm btn-ghost file-btn">
-                匯入 JSON
+                <i data-lucide="upload"></i><span>匯入 JSON</span>
                 <input type="file" accept=".json,application/json" data-role="import-input" hidden>
               </label>
             </div>
@@ -164,11 +164,11 @@
                 <span class="draw-tip">在圖片空白處拖曳即可框選新增遮罩：</span>
                 <label class="radio-pill">
                   <input type="radio" name="drawType" value="label" ${this.drawType === 'label' ? 'checked' : ''}>
-                  <span>編號考題遮罩 (#N)</span>
+                  <i data-lucide="tag"></i><span>編號考題遮罩 (#N)</span>
                 </label>
                 <label class="radio-pill">
                   <input type="radio" name="drawType" value="hide" ${this.drawType === 'hide' ? 'checked' : ''}>
-                  <span>純隱藏遮罩 (頁首/頁尾/圖例)</span>
+                  <i data-lucide="square-dashed"></i><span>純隱藏遮罩 (頁首/頁尾/圖例)</span>
                 </label>
               </div>
               <div class="editor-canvas-wrap">
@@ -191,6 +191,7 @@
       this._bindLayoutEvents();
       this._renderCanvasMasks();
       this._renderInspector();
+      if (window.refreshLucideIcons) window.refreshLucideIcons();
     }
 
     _bindLayoutEvents() {
@@ -230,7 +231,8 @@
             this.translucent = !this.translucent;
             const frame = this.rootEl.querySelector('[data-role="editor-frame"]');
             if (frame) frame.classList.toggle('is-translucent', this.translucent);
-            btn.textContent = this.translucent ? '切換為實心預覽' : '切換為半透明預覽';
+            btn.innerHTML = `<i data-lucide="${this.translucent ? 'eye-off' : 'eye'}"></i><span>${this.translucent ? '切換為實心預覽' : '切換為半透明預覽'}</span>`;
+            if (window.refreshLucideIcons) window.refreshLucideIcons();
           } else if (action === 'reset-slide') {
             if (!this.workingSlide) return;
             if (!confirm('確定要還原此頁為 PDF 自動解析的預設遮罩嗎？')) return;
@@ -394,7 +396,7 @@
                 </div>
                 <div class="inspector-btn-row">
                   <button type="button" class="btn btn-sm btn-primary" data-action="save-mask-fields">套用修改</button>
-                  <button type="button" class="btn btn-sm btn-danger" data-action="delete-mask">刪除此遮罩</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-action="delete-mask"><i data-lucide="trash-2"></i><span>刪除此遮罩</span></button>
                 </div>
               `
               : `<p class="muted">點擊圖片上的任一遮罩即可移動、調整大小或修改答案；在圖片空白處按住拖曳可新增遮罩。</p>`
