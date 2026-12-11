@@ -503,6 +503,7 @@
       currentResult: null,
       sessionCorrect: 0,
       sessionTotal: 0,
+      sessionStreak: 0,
       viewer: null,
     };
     setView('practice');
@@ -536,6 +537,7 @@
           <div class="quiz-slide-meta">
             <span class="meta-pill">${escapeHtml(q.systemName)}</span>
             <span class="meta-pill meta-pill-type">${q.questionType === 'organ' ? '器官辨識題' : `構造辨識題 #${q.maskNumber}`}</span>
+            ${p.sessionStreak >= 2 ? `<span class="meta-pill meta-pill-streak"><i data-lucide="flame"></i><span>連對 ${p.sessionStreak}</span></span>` : ''}
             <span class="meta-progress">第 ${p.index + 1} / ${p.questions.length} 題・本次答對 ${p.sessionCorrect} / ${p.sessionTotal}</span>
           </div>
           <div class="viewer-host" id="practice-viewer-host"></div>
@@ -687,8 +689,10 @@
     p.sessionTotal += 1;
     if (graded.isCorrect) {
       p.sessionCorrect += 1;
+      p.sessionStreak += 1;
       Storage.removeWrong(q.key);
     } else {
+      p.sessionStreak = 0;
       Storage.recordWrong(q, rawInput);
     }
     Storage.recordAttempt(q.systemId, graded.isCorrect);
@@ -706,6 +710,7 @@
     p.currentResult.isCorrect = nowCorrect;
     p.currentResult.manualOverride = true;
     p.sessionCorrect += nowCorrect ? 1 : -1;
+    p.sessionStreak = nowCorrect ? p.sessionStreak + 1 : 0;
     Storage.adjustAttemptResult(q.systemId, wasCorrect, nowCorrect);
     if (nowCorrect) {
       Storage.removeWrong(q.key);
