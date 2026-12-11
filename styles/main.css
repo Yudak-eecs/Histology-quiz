@@ -227,8 +227,24 @@ body {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.nav-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-track::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-btn {
@@ -437,8 +453,26 @@ body {
   gap: 18px;
 }
 
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero-card {
+  position: relative;
+  overflow: hidden;
   background: var(--hero-bg);
+  background-image:
+    linear-gradient(to right, rgba(94, 234, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.05) 1px, transparent 1px),
+    var(--hero-bg);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
   border: 1px solid var(--hero-border);
   color: var(--hero-text);
   border-radius: var(--radius);
@@ -449,6 +483,7 @@ body {
   gap: 24px;
   flex-wrap: wrap;
   box-shadow: var(--shadow);
+  animation: cardReveal 0.25s ease-out both;
 }
 
 .hero-text {
@@ -647,8 +682,8 @@ body {
 }
 
 .sys-check-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -882,6 +917,18 @@ body {
   color: var(--amber-text);
 }
 
+.meta-pill-streak {
+  gap: 4px;
+  background: var(--amber-soft);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: var(--amber-text);
+}
+
+.meta-pill-streak .lucide {
+  width: 13px;
+  height: 13px;
+}
+
 .meta-progress {
   margin-left: auto;
   font-size: 13px;
@@ -913,6 +960,33 @@ body {
   flex-direction: column;
   user-select: none;
   box-shadow: var(--shadow);
+}
+
+/* Optical viewfinder corner reticles */
+.slide-viewer::before,
+.slide-viewer::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 15;
+  border-color: rgba(45, 212, 191, 0.38);
+  border-style: solid;
+}
+
+.slide-viewer::before {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 3px;
+}
+
+.slide-viewer::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 1.5px 1.5px 0;
+  border-bottom-right-radius: 3px;
 }
 
 .slide-viewer.is-fullscreen {
@@ -2057,6 +2131,45 @@ code {
   .hero-metrics {
     grid-template-columns: repeat(2, minmax(110px, 1fr));
     width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 14px;
+  }
+
+  .header-inner {
+    padding: 10px 14px;
+  }
+
+  .sys-check-list {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer-host {
+    height: 46vh;
+    min-height: 280px;
+  }
+
+  .viewer-img {
+    max-height: 46vh;
+  }
+
+  .nav-btn,
+  .btn,
+  .answer-input,
+  .theme-toggle-btn {
+    min-height: 44px;
+  }
+
+  .nav-btn {
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+
+  .kbd-bar {
+    display: none;
   }
 }
 
