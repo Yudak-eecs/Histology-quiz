@@ -4199,6 +4199,1721 @@ window.HISTOLOGY_DATA = {
       ]
     },
     {
+      "id": "male-reproductive",
+      "name": "Male Reproductive System",
+      "zhName": "男性生殖系統",
+      "sourcePdf": "Male reproductive.pdf",
+      "slides": [
+        {
+          "id": "male-reproductive-p03",
+          "systemId": "male-reproductive",
+          "pageNumber": 3,
+          "image": "assets/slides/male-reproductive/p03.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Testis",
+          "organSynonyms": [
+            "Testes",
+            "Testicle"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p03-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Testis",
+              "answer": "Testis",
+              "synonyms": [],
+              "x": 4.75,
+              "y": 0.18,
+              "w": 12.94,
+              "h": 7.97
+            },
+            {
+              "id": "male-reproductive-p03-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.8,
+              "y": 1.03,
+              "w": 4.73,
+              "h": 6.99
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p04",
+          "systemId": "male-reproductive",
+          "pageNumber": 4,
+          "image": "assets/slides/male-reproductive/p04.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Testis",
+          "organSynonyms": [
+            "Testes",
+            "Testicle"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p04-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Testis",
+              "answer": "Testis",
+              "synonyms": [],
+              "x": 2.82,
+              "y": 0.0,
+              "w": 12.95,
+              "h": 6.95
+            },
+            {
+              "id": "male-reproductive-p04-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Seminiferous tubules",
+              "answer": "Seminiferous tubules",
+              "synonyms": [],
+              "x": 34.83,
+              "y": 10.45,
+              "w": 19.61,
+              "h": 10.78
+            },
+            {
+              "id": "male-reproductive-p04-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Blood vessel",
+              "answer": "Blood vessel",
+              "synonyms": [
+                "BV",
+                "Blood vessels",
+                "Capillary",
+                "Vasa recta",
+                "Vessel",
+                "Vessels"
+              ],
+              "x": 73.97,
+              "y": 38.05,
+              "w": 10.66,
+              "h": 10.78
+            },
+            {
+              "id": "male-reproductive-p04-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Septa",
+              "answer": "Septa",
+              "synonyms": [
+                "Dense connective tissue",
+                "Septa (dense CT)",
+                "Septum"
+              ],
+              "x": 32.1,
+              "y": 51.28,
+              "w": 9.58,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p04-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "Tunica albuginea",
+              "answer": "Tunica albuginea",
+              "synonyms": [],
+              "x": 85.9,
+              "y": 59.43,
+              "w": 14.1,
+              "h": 10.78
+            },
+            {
+              "id": "male-reproductive-p04-m6",
+              "type": "label",
+              "number": 6,
+              "rawText": "Interstitial tissues",
+              "answer": "Interstitial tissues",
+              "synonyms": [],
+              "x": 8.42,
+              "y": 65.8,
+              "w": 16.09,
+              "h": 10.78
+            },
+            {
+              "id": "male-reproductive-p04-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 3.6,
+              "h": 6.81
+            },
+            {
+              "id": "male-reproductive-p04-h2",
+              "type": "hide",
+              "rawText": "93W7206 Testis, ih",
+              "x": 79.31,
+              "y": 94.35,
+              "w": 20.69,
+              "h": 5.65
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p05",
+          "systemId": "male-reproductive",
+          "pageNumber": 5,
+          "image": "assets/slides/male-reproductive/p05.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Testis",
+          "organSynonyms": [
+            "Testes",
+            "Testicle"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p05-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Leydig cells",
+              "answer": "Leydig cells",
+              "synonyms": [
+                "Interstitial cell",
+                "Interstitial cells",
+                "Leydig cell"
+              ],
+              "x": 29.8,
+              "y": 5.55,
+              "w": 17.9,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p05-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Early spermatids",
+              "answer": "Early spermatids",
+              "synonyms": [],
+              "x": 27.77,
+              "y": 23.94,
+              "w": 24.39,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p05-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Spermatogonia",
+              "answer": "Spermatogonia",
+              "synonyms": [
+                "Spermatogonium"
+              ],
+              "x": 55.2,
+              "y": 26.85,
+              "w": 22.25,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p05-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Spermatocytes",
+              "answer": "Spermatocytes",
+              "synonyms": [
+                "Primary spermatocyte",
+                "Spermatocyte"
+              ],
+              "x": 13.16,
+              "y": 51.93,
+              "w": 21.91,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p05-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "Late spermatids",
+              "answer": "Late spermatids",
+              "synonyms": [],
+              "x": 41.3,
+              "y": 62.87,
+              "w": 23.33,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p05-m6",
+              "type": "label",
+              "number": 6,
+              "rawText": "Sertoli cells",
+              "answer": "Sertoli cells",
+              "synonyms": [
+                "Sertoli cell",
+                "Sustentacular cell",
+                "Sustentacular cells"
+              ],
+              "x": 17.36,
+              "y": 73.83,
+              "w": 17.58,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p05-h1",
+              "type": "hide",
+              "rawText": "93W7206 Testis, ih",
+              "x": 79.31,
+              "y": 94.35,
+              "w": 20.69,
+              "h": 5.65
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p06",
+          "systemId": "male-reproductive",
+          "pageNumber": 6,
+          "image": "assets/slides/male-reproductive/p06.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Testis",
+          "organSynonyms": [
+            "Testes",
+            "Testicle"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p06-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Sertoli cell",
+              "answer": "Sertoli cell",
+              "synonyms": [
+                "Sertoli cells",
+                "Sustentacular cell",
+                "Sustentacular cells"
+              ],
+              "x": 18.85,
+              "y": 10.1,
+              "w": 16.04,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p06-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Spermatogonia",
+              "answer": "Spermatogonia",
+              "synonyms": [
+                "Spermatogonium"
+              ],
+              "x": 12.75,
+              "y": 29.71,
+              "w": 22.25,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p06-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Spermatid",
+              "answer": "Spermatid",
+              "synonyms": [
+                "Early spermatid",
+                "Late spermatid",
+                "Spermatids"
+              ],
+              "x": 43.96,
+              "y": 39.82,
+              "w": 15.6,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p06-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Spermatocytes",
+              "answer": "Spermatocytes",
+              "synonyms": [
+                "Primary spermatocyte",
+                "Spermatocyte"
+              ],
+              "x": 16.23,
+              "y": 55.52,
+              "w": 21.91,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p06-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "Leydig cells",
+              "answer": "Leydig cells",
+              "synonyms": [
+                "Interstitial cell",
+                "Interstitial cells",
+                "Leydig cell"
+              ],
+              "x": 82.49,
+              "y": 53.1,
+              "w": 17.51,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p06-h1",
+              "type": "hide",
+              "rawText": "NQ-1-b, Testis, Mollary",
+              "x": 74.37,
+              "y": 94.49,
+              "w": 25.57,
+              "h": 5.51
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p07",
+          "systemId": "male-reproductive",
+          "pageNumber": 7,
+          "image": "assets/slides/male-reproductive/p07.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Testis",
+          "organSynonyms": [
+            "Testes",
+            "Testicle"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p07-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Leydig cell",
+              "answer": "Leydig cell",
+              "synonyms": [
+                "Interstitial cell",
+                "Interstitial cells",
+                "Leydig cells"
+              ],
+              "x": 46.36,
+              "y": 28.29,
+              "w": 16.37,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p07-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Spermatogonia",
+              "answer": "Spermatogonia",
+              "synonyms": [
+                "Spermatogonium"
+              ],
+              "x": 68.38,
+              "y": 31.21,
+              "w": 22.25,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p07-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Spermatocytes",
+              "answer": "Spermatocytes",
+              "synonyms": [
+                "Primary spermatocyte",
+                "Spermatocyte"
+              ],
+              "x": 36.19,
+              "y": 61.94,
+              "w": 21.91,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p07-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Spermatid",
+              "answer": "Spermatid",
+              "synonyms": [
+                "Early spermatid",
+                "Late spermatid",
+                "Spermatids"
+              ],
+              "x": 67.52,
+              "y": 67.98,
+              "w": 15.6,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p07-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "Sertoli cells",
+              "answer": "Sertoli cells",
+              "synonyms": [
+                "Sertoli cell",
+                "Sustentacular cell",
+                "Sustentacular cells"
+              ],
+              "x": 82.32,
+              "y": 85.78,
+              "w": 17.58,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p07-h1",
+              "type": "hide",
+              "rawText": "NQ-1-c, Testis, Human",
+              "x": 74.37,
+              "y": 94.49,
+              "w": 24.89,
+              "h": 5.51
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p08",
+          "systemId": "male-reproductive",
+          "pageNumber": 8,
+          "image": "assets/slides/male-reproductive/p08.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Testis",
+          "organSynonyms": [
+            "Rete testis",
+            "Testes"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p08-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "interstitial tissue",
+              "answer": "Interstitial tissue",
+              "synonyms": [],
+              "x": 8.36,
+              "y": 38.15,
+              "w": 24.09,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p08-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Leydig cells",
+              "answer": "Leydig cells",
+              "synonyms": [
+                "Interstitial cell",
+                "Interstitial cells",
+                "Leydig cell"
+              ],
+              "x": 36.46,
+              "y": 47.36,
+              "w": 17.9,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p08-h1",
+              "type": "hide",
+              "rawText": "NQ-1-e Rete testis",
+              "x": 79.43,
+              "y": 94.73,
+              "w": 20.57,
+              "h": 5.27
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p09",
+          "systemId": "male-reproductive",
+          "pageNumber": 9,
+          "image": "assets/slides/male-reproductive/p09.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Testis",
+          "organSynonyms": [
+            "Rete testis",
+            "Testes"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p09-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Seminiferous tubule",
+              "answer": "Seminiferous tubule",
+              "synonyms": [],
+              "x": 0.0,
+              "y": 7.62,
+              "w": 28.08,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p09-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Rete testis",
+              "answer": "Rete testis",
+              "synonyms": [],
+              "x": 4.12,
+              "y": 0.0,
+              "w": 21.69,
+              "h": 7.33
+            },
+            {
+              "id": "male-reproductive-p09-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Rete testis",
+              "answer": "Rete testis",
+              "synonyms": [],
+              "x": 36.76,
+              "y": 16.06,
+              "w": 16.06,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p09-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Rete testis",
+              "answer": "Rete testis",
+              "synonyms": [],
+              "x": 9.88,
+              "y": 28.33,
+              "w": 16.07,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p09-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "Simple cuboidal epithelium",
+              "answer": "Simple cuboidal epithelium",
+              "synonyms": [
+                "Follicular cell",
+                "Follicular cells"
+              ],
+              "x": 43.19,
+              "y": 26.72,
+              "w": 32.73,
+              "h": 5.91
+            },
+            {
+              "id": "male-reproductive-p09-m6",
+              "type": "label",
+              "number": 6,
+              "rawText": "Rete testis",
+              "answer": "Rete testis",
+              "synonyms": [],
+              "x": 9.43,
+              "y": 45.07,
+              "w": 16.06,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p09-m7",
+              "type": "label",
+              "number": 7,
+              "rawText": "Mediastinum",
+              "answer": "Mediastinum",
+              "synonyms": [],
+              "x": 48.61,
+              "y": 52.12,
+              "w": 19.01,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p09-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.17,
+              "y": 0.21,
+              "w": 4.73,
+              "h": 6.99
+            },
+            {
+              "id": "male-reproductive-p09-h2",
+              "type": "hide",
+              "rawText": "NQ-1-e Rete testis",
+              "x": 79.43,
+              "y": 94.73,
+              "w": 20.57,
+              "h": 5.27
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p10",
+          "systemId": "male-reproductive",
+          "pageNumber": 10,
+          "image": "assets/slides/male-reproductive/p10.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Epididymis",
+          "organSynonyms": [
+            "Efferent tubules & epididymis",
+            "Efferent tubules"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p10-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Efferent tubules& epididymis",
+              "answer": "Efferent tubules& epididymis",
+              "synonyms": [],
+              "x": 3.82,
+              "y": 0.0,
+              "w": 56.9,
+              "h": 7.56
+            },
+            {
+              "id": "male-reproductive-p10-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Epididymis",
+              "answer": "Epididymis",
+              "synonyms": [],
+              "x": 40.26,
+              "y": 30.67,
+              "w": 16.77,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p10-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Efferent tubules",
+              "answer": "Efferent tubules",
+              "synonyms": [
+                "Ductuli efferentes",
+                "Efferent ductules"
+              ],
+              "x": 42.51,
+              "y": 69.64,
+              "w": 23.02,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p10-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 0.43,
+              "w": 4.59,
+              "h": 6.99
+            },
+            {
+              "id": "male-reproductive-p10-h2",
+              "type": "hide",
+              "rawText": "NQ-1-f；Efferent tubules& epididymis",
+              "x": 58.13,
+              "y": 94.77,
+              "w": 41.8,
+              "h": 5.23
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p11",
+          "systemId": "male-reproductive",
+          "pageNumber": 11,
+          "image": "assets/slides/male-reproductive/p11.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Epididymis",
+          "organSynonyms": [
+            "Efferent tubules & epididymis",
+            "Efferent tubules"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p11-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Efferent tubules",
+              "answer": "Efferent tubules",
+              "synonyms": [
+                "Ductuli efferentes",
+                "Efferent ductules"
+              ],
+              "x": 4.3,
+              "y": 0.0,
+              "w": 31.59,
+              "h": 6.03
+            },
+            {
+              "id": "male-reproductive-p11-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Smooth muscle",
+              "answer": "Smooth muscle",
+              "synonyms": [],
+              "x": 75.21,
+              "y": 19.08,
+              "w": 22.7,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p11-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Pseudostratified columnar epithelium",
+              "answer": "Pseudostratified columnar epithelium",
+              "synonyms": [
+                "PsC"
+              ],
+              "x": 43.87,
+              "y": 39.11,
+              "w": 24.57,
+              "h": 15.23
+            },
+            {
+              "id": "male-reproductive-p11-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.35,
+              "y": 0.0,
+              "w": 4.73,
+              "h": 5.89
+            },
+            {
+              "id": "male-reproductive-p11-h2",
+              "type": "hide",
+              "rawText": "NQ-1-f；Efferent tubules& epididymis",
+              "x": 56.11,
+              "y": 95.05,
+              "w": 41.81,
+              "h": 4.95
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p12",
+          "systemId": "male-reproductive",
+          "pageNumber": 12,
+          "image": "assets/slides/male-reproductive/p12.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Epididymis",
+          "organSynonyms": [
+            "Efferent tubules & epididymis",
+            "Efferent tubules"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p12-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Epididymis",
+              "answer": "Epididymis",
+              "synonyms": [],
+              "x": 3.75,
+              "y": 0.0,
+              "w": 22.66,
+              "h": 7.14
+            },
+            {
+              "id": "male-reproductive-p12-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Smooth muscle",
+              "answer": "Smooth muscle",
+              "synonyms": [],
+              "x": 52.67,
+              "y": 9.87,
+              "w": 22.7,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p12-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Pseudostratified columnar epithelium",
+              "answer": "Pseudostratified columnar epithelium",
+              "synonyms": [
+                "PsC"
+              ],
+              "x": 44.49,
+              "y": 60.04,
+              "w": 24.57,
+              "h": 15.23
+            },
+            {
+              "id": "male-reproductive-p12-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Stereocilia",
+              "answer": "Stereocilia",
+              "synonyms": [],
+              "x": 42.8,
+              "y": 87.32,
+              "w": 16.06,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p12-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 0.02,
+              "w": 4.53,
+              "h": 6.99
+            },
+            {
+              "id": "male-reproductive-p12-h2",
+              "type": "hide",
+              "rawText": "NQ-1-f；Efferent tubules& epididymis",
+              "x": 56.11,
+              "y": 95.05,
+              "w": 41.81,
+              "h": 4.95
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p13",
+          "systemId": "male-reproductive",
+          "pageNumber": 13,
+          "image": "assets/slides/male-reproductive/p13.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Epididymis",
+          "organSynonyms": [],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p13-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Spermatozoa",
+              "answer": "Spermatozoa",
+              "synonyms": [
+                "Sperm",
+                "Spermatozoon"
+              ],
+              "x": 37.95,
+              "y": 24.97,
+              "w": 19.47,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p13-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Pseudostratified columnar epithelium",
+              "answer": "Pseudostratified columnar epithelium",
+              "synonyms": [
+                "PsC"
+              ],
+              "x": 28.72,
+              "y": 42.42,
+              "w": 24.57,
+              "h": 15.23
+            },
+            {
+              "id": "male-reproductive-p13-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Stereocilia",
+              "answer": "Stereocilia",
+              "synonyms": [],
+              "x": 48.8,
+              "y": 59.33,
+              "w": 16.08,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p13-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Smooth muscle",
+              "answer": "Smooth muscle",
+              "synonyms": [],
+              "x": 4.22,
+              "y": 79.75,
+              "w": 22.7,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p13-h1",
+              "type": "hide",
+              "rawText": "93W7214 Epididymis",
+              "x": 76.84,
+              "y": 95.05,
+              "w": 23.16,
+              "h": 4.95
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p14",
+          "systemId": "male-reproductive",
+          "pageNumber": 14,
+          "image": "assets/slides/male-reproductive/p14.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Ductus deferens",
+          "organSynonyms": [
+            "Vas deferens",
+            "Spermatic cord"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p14-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Spermatic cord",
+              "answer": "Spermatic cord",
+              "synonyms": [],
+              "x": 3.73,
+              "y": 0.0,
+              "w": 30.31,
+              "h": 7.85
+            },
+            {
+              "id": "male-reproductive-p14-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Testicular artery",
+              "answer": "Testicular artery",
+              "synonyms": [],
+              "x": 21.78,
+              "y": 30.59,
+              "w": 14.75,
+              "h": 4.8
+            },
+            {
+              "id": "male-reproductive-p14-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Cremaster muscles",
+              "answer": "Cremaster muscles",
+              "synonyms": [],
+              "x": 28.53,
+              "y": 63.75,
+              "w": 27.63,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p14-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Ductus deferens",
+              "answer": "Ductus deferens",
+              "synonyms": [
+                "Vas deferens"
+              ],
+              "x": 6.62,
+              "y": 84.49,
+              "w": 23.8,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p14-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "Pampiniform plexus and Testicular artery",
+              "answer": "Pampiniform plexus and Testicular artery",
+              "synonyms": [],
+              "x": 55.46,
+              "y": 84.72,
+              "w": 29.33,
+              "h": 10.79
+            },
+            {
+              "id": "male-reproductive-p14-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 0.72,
+              "w": 4.51,
+              "h": 6.99
+            },
+            {
+              "id": "male-reproductive-p14-h2",
+              "type": "hide",
+              "rawText": "NQ-3-d Spermatic cord",
+              "x": 0.11,
+              "y": 94.72,
+              "w": 25.67,
+              "h": 5.28
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p15",
+          "systemId": "male-reproductive",
+          "pageNumber": 15,
+          "image": "assets/slides/male-reproductive/p15.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Ductus deferens",
+          "organSynonyms": [
+            "Vas deferens",
+            "Spermatic cord"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p15-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Vas deferens",
+              "answer": "Vas deferens",
+              "synonyms": [
+                "Ductus deferens"
+              ],
+              "x": 3.73,
+              "y": 0.0,
+              "w": 25.99,
+              "h": 7.85
+            },
+            {
+              "id": "male-reproductive-p15-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Pseudostratified columnar epithelium with stereocilia",
+              "answer": "Pseudostratified columnar epithelium with stereocilia",
+              "synonyms": [],
+              "x": 0.0,
+              "y": 40.91,
+              "w": 21.96,
+              "h": 19.68
+            },
+            {
+              "id": "male-reproductive-p15-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Inner longitudinal layer",
+              "answer": "Inner longitudinal layer",
+              "synonyms": [],
+              "x": 31.02,
+              "y": 43.2,
+              "w": 32.5,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p15-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Middle circular layer",
+              "answer": "Middle circular layer",
+              "synonyms": [],
+              "x": 34.18,
+              "y": 58.64,
+              "w": 30.34,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p15-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "Outer longitudinal layer",
+              "answer": "Outer longitudinal layer",
+              "synonyms": [],
+              "x": 39.34,
+              "y": 86.15,
+              "w": 35.42,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p15-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 0.72,
+              "w": 4.51,
+              "h": 6.99
+            },
+            {
+              "id": "male-reproductive-p15-h2",
+              "type": "hide",
+              "rawText": "NQ-3-d Spermatic cord",
+              "x": 73.97,
+              "y": 95.06,
+              "w": 25.67,
+              "h": 4.94
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p16",
+          "systemId": "male-reproductive",
+          "pageNumber": 16,
+          "image": "assets/slides/male-reproductive/p16.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Spermatic cord",
+          "organSynonyms": [
+            "Ductus deferens",
+            "Vas deferens"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p16-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Cremaster muscles",
+              "answer": "Cremaster muscles",
+              "synonyms": [],
+              "x": 4.26,
+              "y": 0.0,
+              "w": 37.91,
+              "h": 7.16
+            },
+            {
+              "id": "male-reproductive-p16-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Cremaster muscles",
+              "answer": "Cremaster muscles",
+              "synonyms": [],
+              "x": 37.36,
+              "y": 55.39,
+              "w": 27.63,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p16-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 4.36,
+              "h": 7.24
+            },
+            {
+              "id": "male-reproductive-p16-h2",
+              "type": "hide",
+              "rawText": "NQ-3-d Spermatic cord",
+              "x": 73.64,
+              "y": 93.48,
+              "w": 25.67,
+              "h": 5.73
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p17",
+          "systemId": "male-reproductive",
+          "pageNumber": 17,
+          "image": "assets/slides/male-reproductive/p17.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Spermatic cord",
+          "organSynonyms": [
+            "Ductus deferens",
+            "Vas deferens"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p17-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Testicular artery",
+              "answer": "Testicular artery",
+              "synonyms": [],
+              "x": 4.26,
+              "y": 0.0,
+              "w": 31.99,
+              "h": 7.16
+            },
+            {
+              "id": "male-reproductive-p17-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Elastic membrane",
+              "answer": "Elastic membrane",
+              "synonyms": [],
+              "x": 64.78,
+              "y": 36.0,
+              "w": 25.77,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p17-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Smooth muscle",
+              "answer": "Smooth muscle",
+              "synonyms": [],
+              "x": 52.89,
+              "y": 80.73,
+              "w": 22.7,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p17-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 4.36,
+              "h": 7.24
+            },
+            {
+              "id": "male-reproductive-p17-h2",
+              "type": "hide",
+              "rawText": "NQ-3-d Spermatic cord",
+              "x": 0.35,
+              "y": 94.72,
+              "w": 25.67,
+              "h": 5.28
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p18",
+          "systemId": "male-reproductive",
+          "pageNumber": 18,
+          "image": "assets/slides/male-reproductive/p18.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Spermatic cord",
+          "organSynonyms": [
+            "Ductus deferens",
+            "Vas deferens"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p18-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Pampiniform plexus",
+              "answer": "Pampiniform plexus",
+              "synonyms": [],
+              "x": 5.0,
+              "y": 1.31,
+              "w": 39.17,
+              "h": 7.98
+            },
+            {
+              "id": "male-reproductive-p18-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Pampiniform plexus and Testicular artery",
+              "answer": "Pampiniform plexus and Testicular artery",
+              "synonyms": [],
+              "x": 51.55,
+              "y": 47.11,
+              "w": 29.12,
+              "h": 10.78
+            },
+            {
+              "id": "male-reproductive-p18-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.0,
+              "y": 1.24,
+              "w": 5.1,
+              "h": 8.12
+            },
+            {
+              "id": "male-reproductive-p18-h2",
+              "type": "hide",
+              "rawText": "93W7222 Spermatic cord",
+              "x": 69.72,
+              "y": 94.72,
+              "w": 28.09,
+              "h": 5.28
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p19",
+          "systemId": "male-reproductive",
+          "pageNumber": 19,
+          "image": "assets/slides/male-reproductive/p19.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Spermatic cord",
+          "organSynonyms": [
+            "Ductus deferens",
+            "Vas deferens"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p19-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Pampiniform plexus",
+              "answer": "Pampiniform plexus",
+              "synonyms": [],
+              "x": 5.64,
+              "y": 0.0,
+              "w": 39.16,
+              "h": 7.24
+            },
+            {
+              "id": "male-reproductive-p19-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Circular layer",
+              "answer": "Circular layer",
+              "synonyms": [],
+              "x": 45.72,
+              "y": 46.7,
+              "w": 19.7,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p19-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Longitudinal layer",
+              "answer": "Longitudinal layer",
+              "synonyms": [],
+              "x": 18.79,
+              "y": 52.23,
+              "w": 26.66,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p19-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Longitudinal layer",
+              "answer": "Longitudinal layer",
+              "synonyms": [],
+              "x": 52.09,
+              "y": 55.25,
+              "w": 26.71,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p19-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.44,
+              "y": 0.0,
+              "w": 5.3,
+              "h": 7.31
+            },
+            {
+              "id": "male-reproductive-p19-h2",
+              "type": "hide",
+              "rawText": "93W7222 Spermatic cord",
+              "x": 69.72,
+              "y": 94.72,
+              "w": 28.09,
+              "h": 5.28
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p20",
+          "systemId": "male-reproductive",
+          "pageNumber": 20,
+          "image": "assets/slides/male-reproductive/p20.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Prostate gland",
+          "organSynonyms": [
+            "Prostate"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p20-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Prostate gland",
+              "answer": "Prostate gland",
+              "synonyms": [
+                "Prostate",
+                "Prostate glands"
+              ],
+              "x": 5.37,
+              "y": 0.0,
+              "w": 29.02,
+              "h": 7.62
+            },
+            {
+              "id": "male-reproductive-p20-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Prostate concretion",
+              "answer": "Prostate concretion",
+              "synonyms": [
+                "Corpora amylacea",
+                "Prostatic concretion"
+              ],
+              "x": 65.55,
+              "y": 43.96,
+              "w": 28.88,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p20-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Prostate glands",
+              "answer": "Prostate glands",
+              "synonyms": [
+                "Prostate",
+                "Prostate gland"
+              ],
+              "x": 41.05,
+              "y": 48.78,
+              "w": 22.83,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p20-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Fibromuscular tissue",
+              "answer": "Fibromuscular tissue",
+              "synonyms": [],
+              "x": 16.29,
+              "y": 62.09,
+              "w": 30.92,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p20-m5",
+              "type": "label",
+              "number": 5,
+              "rawText": "(dense C.T. + smooth muscle )",
+              "answer": "(dense C.T. + smooth muscle )",
+              "synonyms": [],
+              "x": 16.29,
+              "y": 68.76,
+              "w": 42.72,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p20-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.17,
+              "y": 0.0,
+              "w": 5.3,
+              "h": 7.7
+            },
+            {
+              "id": "male-reproductive-p20-h2",
+              "type": "hide",
+              "rawText": "93W7236 Prostate",
+              "x": 78.76,
+              "y": 94.72,
+              "w": 21.24,
+              "h": 5.28
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p21",
+          "systemId": "male-reproductive",
+          "pageNumber": 21,
+          "image": "assets/slides/male-reproductive/p21.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Prostate gland",
+          "organSynonyms": [
+            "Prostate"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p21-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Prostate glands",
+              "answer": "Prostate glands",
+              "synonyms": [
+                "Prostate",
+                "Prostate gland"
+              ],
+              "x": 39.04,
+              "y": 37.17,
+              "w": 22.87,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p21-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Prostate concretion",
+              "answer": "Prostate concretion",
+              "synonyms": [
+                "Corpora amylacea",
+                "Prostatic concretion"
+              ],
+              "x": 65.83,
+              "y": 37.59,
+              "w": 28.88,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p21-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Fibromuscular tissue",
+              "answer": "Fibromuscular tissue",
+              "synonyms": [],
+              "x": 25.92,
+              "y": 53.4,
+              "w": 30.88,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p21-h1",
+              "type": "hide",
+              "rawText": "H8727, Prostate gland",
+              "x": 74.08,
+              "y": 94.45,
+              "w": 25.37,
+              "h": 5.55
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p23",
+          "systemId": "male-reproductive",
+          "pageNumber": 23,
+          "image": "assets/slides/male-reproductive/p23.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Seminal vesicle",
+          "organSynonyms": [
+            "Seminal gland"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p23-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Mucosa folds",
+              "answer": "Mucosa folds",
+              "synonyms": [],
+              "x": 4.72,
+              "y": 0.22,
+              "w": 17.99,
+              "h": 5.92
+            },
+            {
+              "id": "male-reproductive-p23-m2",
+              "type": "label",
+              "number": 2,
+              "rawText": "Lamina propria",
+              "answer": "Lamina propria",
+              "synonyms": [
+                "LP",
+                "Laminal propria"
+              ],
+              "x": 70.25,
+              "y": 28.58,
+              "w": 22.08,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p23-m3",
+              "type": "label",
+              "number": 3,
+              "rawText": "Pseudostratified columnar epithelium",
+              "answer": "Pseudostratified columnar epithelium",
+              "synonyms": [
+                "PsC"
+              ],
+              "x": 29.42,
+              "y": 49.07,
+              "w": 51.69,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p23-m4",
+              "type": "label",
+              "number": 4,
+              "rawText": "Muscular layer",
+              "answer": "Muscular layer",
+              "synonyms": [
+                "Muscularis",
+                "Smooth muscle layer",
+                "Tunica muscularis"
+              ],
+              "x": 9.82,
+              "y": 78.63,
+              "w": 21.4,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p23-h1",
+              "type": "hide",
+              "rawText": "•",
+              "x": 0.77,
+              "y": 0.14,
+              "w": 4.27,
+              "h": 6.08
+            },
+            {
+              "id": "male-reproductive-p23-h2",
+              "type": "hide",
+              "rawText": "H8700, Seminal vesicle",
+              "x": 68.09,
+              "y": 93.67,
+              "w": 31.91,
+              "h": 6.33
+            }
+          ]
+        },
+        {
+          "id": "male-reproductive-p24",
+          "systemId": "male-reproductive",
+          "pageNumber": 24,
+          "image": "assets/slides/male-reproductive/p24.jpg",
+          "width": 1600,
+          "height": 1200,
+          "organ": "Sperm",
+          "organSynonyms": [
+            "Spermatozoa",
+            "Testis"
+          ],
+          "included": true,
+          "masks": [
+            {
+              "id": "male-reproductive-p24-m1",
+              "type": "label",
+              "number": 1,
+              "rawText": "Spermatozoa",
+              "answer": "Spermatozoa",
+              "synonyms": [
+                "Sperm",
+                "Spermatozoon"
+              ],
+              "x": 15.81,
+              "y": 34.75,
+              "w": 19.47,
+              "h": 6.34
+            },
+            {
+              "id": "male-reproductive-p24-h1",
+              "type": "hide",
+              "rawText": "93W7241 Sperm, ih",
+              "x": 77.39,
+              "y": 94.55,
+              "w": 22.47,
+              "h": 5.45
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "urinary-system",
       "name": "Urinary System",
       "zhName": "泌尿系統",
